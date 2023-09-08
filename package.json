@@ -6,7 +6,9 @@
     "dev": "node server.js",
     "build": "next build",
     "start": "cross-env APP_ENV=production node server.js",
-    "lint": "next lint"
+    "prepare": "husky install",
+    "pre-commit-lint": "lint-staged",
+    "lint": "eslint src/*.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",
@@ -28,6 +30,8 @@
     "typescript": "5.2.2"
   },
   "devDependencies": {
+    "@commitlint/cli": "^17.7.1",
+    "@commitlint/config-conventional": "^17.7.0",
     "@types/nprogress": "^0.2.0",
     "@types/react-transition-group": "^4.4.6",
     "@typescript-eslint/eslint-plugin": "^6.6.0",
@@ -46,7 +50,16 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-tailwindcss": "^3.13.0",
     "eslint-plugin-unused-imports": "^3.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^14.0.1",
     "postcss": "^8.4.29",
-    "postcss-nesting": "^12.0.1"
+    "postcss-nesting": "^12.0.1",
+    "prettier": "^3.0.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
   }
 }
