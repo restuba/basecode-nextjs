@@ -30,7 +30,7 @@ const Collapse = (props: ICollapse) => {
         />
       </div>
       {/* collapse content */}
-      <div id={panelKey} className={`overflow-hidden transition-all duration-200 ease-in-out ${!activeKeys && 'h-0'}`}>
+      <div id={panelKey} className="h-0 overflow-hidden transition-all duration-200 ease-in-out">
         <div>{children}</div>
       </div>
     </div>
