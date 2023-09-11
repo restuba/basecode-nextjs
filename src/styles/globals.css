@@ -2,26 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+@font-face {
+  font-family: 'SF-Pro';
+  src: url('/fonts/SF-Pro-Text-Regular.otf') format('truetype');
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+@font-face {
+  font-family: 'SF-Pro';
+  font-weight: 300;
+  src: url('/fonts/SF-Pro-Text-Thin.otf') format('truetype');
+}
+
+@font-face {
+  font-family: 'SF-Pro';
+  font-weight: 500;
+  src: url('/fonts/SF-Pro-Text-Semibold.otf') format('truetype');
+}
+
+@font-face {
+  font-family: 'SF-Pro';
+  font-weight: 700;
+  src: url('/fonts/SF-Pro-Text-Bold.otf') format('truetype');
+}
+
+/* apply global styling (tailwind mode) */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'SF-Pro';
+    margin: 0;
+    padding: 0;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+
+.no-select {
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
