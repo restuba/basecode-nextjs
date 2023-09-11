@@ -1,39 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 
 import Image from 'next/image';
 
-interface ICollapse {
-  children: React.ReactNode;
-  panelKey: string;
-  header: string | React.ReactNode;
-}
+import useCollapse from '@hooks/components/reusable/Collapse/useCollapse';
+
+import { ICollapse } from './interface';
 
 const Collapse = (props: ICollapse) => {
-  const { children, panelKey = Math.random().toString(), header } = props;
-  const [activeKeys, setActiveKeys] = useState(true);
-
-  const addStyleHeight = () => {
-    const box = document.getElementById(panelKey) as any;
-    box.style.height = `${box?.firstChild?.clientHeight}px`;
-    box.classList.toggle('h-0');
-    const duration = 200;
-    const delay = setTimeout(() => {
-      if (box instanceof HTMLElement) {
-        box.style.height = '';
-      }
-    }, duration);
-
-    return () => {
-      clearTimeout(delay);
-    };
-  };
-
-  const onClickPanel = () => {
-    addStyleHeight();
-    setActiveKeys(!activeKeys);
-  };
+  const { children, header } = props;
+  const { activeKeys, onClickPanel, panelKey } = useCollapse(props);
 
   return (
     <div aria-hidden className="overflow-hidden bg-white">
