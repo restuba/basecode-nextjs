@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-import { AccordionProps } from '../interface';
+import { CollapseProps } from '../interface';
 
-const useAccordion = (props: AccordionProps) => {
+const useCollapse = (props: CollapseProps) => {
   const { accordion, defaultActiveKey = [] } = props;
   const [activeKey, setActiveKey] = useState<React.Key[]>(defaultActiveKey || []);
 
@@ -26,4 +26,4 @@ const useAccordion = (props: AccordionProps) => {
   return { activeKey, onItemClick };
 };
 
-export default useAccordion;
+export default useCollapse;

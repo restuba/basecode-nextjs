@@ -1,13 +1,13 @@
 import React from 'react';
 
-export interface AccordionProps {
+export interface CollapseProps {
   defaultActiveKey?: React.Key[];
   accordion?: boolean;
   expandIcon?: (prop: object) => React.ReactNode;
   children?: React.ReactNode;
 }
 
-export interface AccordionPanelProps extends React.DOMAttributes<HTMLDivElement> {
+export interface CollapsePanelProps extends React.DOMAttributes<HTMLDivElement> {
   panelKey: string;
   header: string | React.ReactNode;
   isActive?: boolean;

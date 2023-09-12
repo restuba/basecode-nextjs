@@ -4,12 +4,12 @@ import React, { useRef } from 'react';
 
 import Image from 'next/image';
 
-import useAccordionPanel from './hooks/useAccordionPanel';
-import { AccordionPanelProps } from './interface';
+import useCollapsePanel from './hooks/useCollapsePanel';
+import { CollapsePanelProps } from './interface';
 
-const AccordionPanel = (props: AccordionPanelProps) => {
+const CollapsePanel = (props: CollapsePanelProps) => {
   const { children, header, onItemClick, isActive } = props;
-  const { panelKey } = useAccordionPanel(props);
+  const { panelKey } = useCollapsePanel(props);
   const expanded = useRef(isActive);
 
   return (
@@ -40,4 +40,4 @@ const AccordionPanel = (props: AccordionPanelProps) => {
   );
 };
 
-export default AccordionPanel;
+export default CollapsePanel;

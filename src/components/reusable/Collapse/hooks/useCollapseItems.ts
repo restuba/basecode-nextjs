@@ -1,12 +1,12 @@
 import React, { ReactElement } from 'react';
 
-import { AccordionPanelProps } from '../interface';
+import { CollapsePanelProps } from '../interface';
 
-type Props = Pick<AccordionPanelProps, 'onItemClick'> & {
+type Props = Pick<CollapsePanelProps, 'onItemClick'> & {
   activeKey: React.Key[];
 };
 
-const getNewChild = (child: React.ReactElement<AccordionPanelProps>, index: number, props: Props) => {
+const getNewChild = (child: React.ReactElement<CollapsePanelProps>, index: number, props: Props) => {
   const { activeKey, onItemClick } = props;
   const { header, panelKey } = child.props;
   const childProps = {
@@ -24,8 +24,8 @@ const toArray = (children: React.ReactNode) => {
   return React.Children.toArray(children);
 };
 
-const useAccordionItems = (rawChildren?: React.ReactNode, props?: Props): React.ReactElement<AccordionPanelProps>[] => {
+const useCollapseItems = (rawChildren?: React.ReactNode, props?: Props): React.ReactElement<CollapsePanelProps>[] => {
   return toArray(rawChildren).map((child, index) => getNewChild(child as ReactElement, index, props as Props));
 };
 
-export default useAccordionItems;
+export default useCollapseItems;

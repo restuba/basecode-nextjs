@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { AccordionPanelProps } from '../interface';
+import { CollapsePanelProps } from '../interface';
 
-const useAccordionPanel = (props: AccordionPanelProps) => {
+const useCollapsePanel = (props: CollapsePanelProps) => {
   const { isActive, panelKey } = props;
   const isFirstLoad = useRef(true);
 
   /**
    * @function onChangeActive
-   * listener accordion panel style
+   * listener collapse panel style
    * will be update when is active has changed
    */
   const onChangeActive = useCallback(() => {
@@ -40,4 +40,4 @@ const useAccordionPanel = (props: AccordionPanelProps) => {
   return { panelKey };
 };
 
-export default useAccordionPanel;
+export default useCollapsePanel;
