@@ -1,17 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import { ICollapse } from '@components/reusable/Collapse/interface';
 
 const useCollapse = (props: ICollapse) => {
-  const { panelKey = Math.random().toString() } = props;
-  const [activeKeys, setActiveKeys] = useState(false);
+  const { panelKey, activeKey } = props;
   const isFirstLoad = useRef(true);
 
   const onChangeActive = useCallback(() => {
     const box = document.getElementById(panelKey) as any;
     box.style.height = `${box?.firstChild?.clientHeight}px`;
     box.classList.toggle('h-0');
-    const duration = activeKeys ? 200 : 0;
+    const duration = activeKey ? 200 : 0;
     const delay = setTimeout(() => {
       box.style.height = '';
     }, duration);
@@ -19,11 +18,7 @@ const useCollapse = (props: ICollapse) => {
     return () => {
       clearTimeout(delay);
     };
-  }, [activeKeys, panelKey]);
-
-  const onClickPanel = () => {
-    setActiveKeys(!activeKeys);
-  };
+  }, [activeKey, panelKey]);
 
   useEffect(() => {
     if (isFirstLoad.current) {
@@ -33,7 +28,7 @@ const useCollapse = (props: ICollapse) => {
     onChangeActive();
   }, [onChangeActive]);
 
-  return { activeKeys, onClickPanel, panelKey };
+  return { panelKey };
 };
 
 export default useCollapse;

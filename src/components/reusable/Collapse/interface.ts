@@ -1,5 +1,7 @@
 export interface ICollapse {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   panelKey: string;
-  header: string | React.ReactNode;
+  activeKey?: boolean;
+  header?: string | React.ReactNode;
+  onChange?: (key: React.Key) => void;
 }
