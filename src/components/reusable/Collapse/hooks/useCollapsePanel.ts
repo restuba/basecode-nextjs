@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { CollapsePanelProps } from '../interface';
 
 const useCollapsePanel = (props: CollapsePanelProps) => {
-  const { isActive, panelKey } = props;
+  const { isActive, panelKey = '' } = props;
   const isFirstLoad = useRef(true);
 
   /**

@@ -9,10 +9,11 @@ type Props = Pick<CollapsePanelProps, 'onItemClick'> & {
 const getNewChild = (child: React.ReactElement<CollapsePanelProps>, index: number, props: Props) => {
   const { activeKey, onItemClick } = props;
   const { header, panelKey } = child.props;
+  const key = panelKey || String(index);
   const childProps = {
-    key: panelKey,
-    panelKey,
-    isActive: activeKey.includes(panelKey),
+    key,
+    panelKey: key,
+    isActive: activeKey.includes(key),
     header,
     onItemClick
   };
@@ -25,7 +26,7 @@ const toArray = (children: React.ReactNode) => {
 };
 
 const useCollapseItems = (rawChildren?: React.ReactNode, props?: Props): React.ReactElement<CollapsePanelProps>[] => {
-  return toArray(rawChildren).map((child, index) => getNewChild(child as ReactElement, index, props as Props));
+  return toArray(rawChildren).map((child, index) => getNewChild(child as ReactElement, index + 1, props as Props));
 };
 
 export default useCollapseItems;

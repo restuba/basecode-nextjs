@@ -8,16 +8,16 @@ import useCollapsePanel from './hooks/useCollapsePanel';
 import { CollapsePanelProps } from './interface';
 
 const CollapsePanel = (props: CollapsePanelProps) => {
-  const { children, header, onItemClick, isActive } = props;
+  const { children, header, onItemClick, isActive, className } = props;
   const { panelKey } = useCollapsePanel(props);
   const expanded = useRef(isActive);
 
   return (
-    <div aria-hidden className="overflow-hidden bg-white">
+    <div aria-hidden className="overflow-hidden">
       {/* ======================== Collapse Panel ======================== */}
       <div
         aria-hidden
-        className="no-select relative z-10 flex cursor-pointer items-center justify-between bg-slate-100 px-4 py-3"
+        className={`no-select relative z-10 flex cursor-pointer items-center justify-between px-4 py-3 ${className}`}
         onClick={() => onItemClick?.(panelKey)}
       >
         {header}

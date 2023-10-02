@@ -7,9 +7,10 @@ export interface CollapseProps {
   children?: React.ReactNode;
 }
 
-export interface CollapsePanelProps extends React.DOMAttributes<HTMLDivElement> {
-  panelKey: string;
-  header: string | React.ReactNode;
+export interface CollapsePanelProps extends Pick<React.HTMLAttributes<HTMLDivElement>, 'className'> {
+  panelKey?: string;
+  header?: string | React.ReactNode;
   isActive?: boolean;
   onItemClick?: (panelKey: string | number) => void;
+  children?: React.ReactNode;
 }
