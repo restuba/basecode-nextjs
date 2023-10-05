@@ -1,0 +1,56 @@
+.modal-wrapper {
+  animation: fadeIn .3s ease forwards;
+}
+.modal-content {
+  animation: scaleUp .3s ease forwards;
+}
+.modal-exit-active .modal-wrapper {
+  animation: fadeOut .3s ease forwards;
+}
+.modal-exit-active .modal-content {
+  animation: scaleDown .3s ease forwards;
+}
+
+
+/* ---------- keyframes ---------- */
+@keyframes fadeIn {
+  0% {
+    background: rgba(0, 0, 0, 0);
+  }
+  100% {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  100% {
+    background:rgba(0,0,0,.0);
+  }
+}
+
+@keyframes scaleUp {
+  0% {
+    transform: scale(0.4);
+    opacity:0;
+  }
+  100% {
+    transform: scale(1);
+    opacity:1;
+  }
+}
+
+@keyframes scaleDown {
+  0% {
+    transform: scale(1);
+    opacity:1;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity:0;
+  }
+}
+/* ---------- keyframes ---------- */
+
