@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 
-import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
+
+import Close from '@public/assets/icons/general/close-outline-ic.svg';
 
 import { ModalProps } from './interface';
 
@@ -38,8 +39,8 @@ const Modal = ({ width, onClose, isOpen, children, title }: ModalProps) => {
                   {/* modal header */}
                   <div className="dark-5 flex w-full items-center justify-between border-b border-slate-100 px-5 py-6">
                     <h1 className="text-base font-semibold text-stone-800">{title}</h1>
-                    <button onClick={() => onClose()} className="p-1">
-                      <Image src="/assets/icons/general/close-outline-ic.svg" alt="" width={16} height={16} />
+                    <button onClick={() => onClose()} className="btn p-1">
+                      <Close width={16} height={16} className="text-stone-400 hover:text-red-500" />
                     </button>
                   </div>
                   {/* modal body */}
