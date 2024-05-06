@@ -1,46 +1,40 @@
-'use client';
+import Link from 'next/link';
 
-import { useState } from 'react';
-
-import Collapse from '@components/reusable/Collapse';
-import { Modal } from '@components/reusable/Modal';
+import Icons from '@components/reusable/Icons';
+import { siteConfig } from '@constants/site';
 
 export default function Home() {
-  const [showModal, setShowModal] = useState(false);
-  const [showModal2, setShowModal2] = useState(false);
-
-  const toggleModal = () => {
-    setShowModal(!showModal);
-  };
-
   return (
-    <main className="flex min-h-[200vh] flex-col p-24">
-      <div className="mt-10 grid w-full">
-        <h1>Accordion</h1>
-        <Collapse accordion defaultActiveKey={['1', '2']}>
-          <Collapse.Panel header="This is panel 1" className="border-b">
-            <div className="flex items-center justify-between border-b bg-slate-50 p-4">
-              <div>This is content 1</div>
-              <button onClick={toggleModal}>Detail</button>
-            </div>
-          </Collapse.Panel>
-          <Collapse.Panel header="This is panel 2" className="border-b">
-            <div className="border-b bg-slate-50 p-4">This is content 2</div>
-          </Collapse.Panel>
-          <Collapse.Panel header="This is panel 3" className="border-b">
-            <div className="border-b bg-slate-50 p-4">This is content 3</div>
-          </Collapse.Panel>
-        </Collapse>
+    <main className="container relative flex items-center justify-center">
+      {/* page header */}
+      <div className="mx-auto flex max-w-[920px] flex-col items-center gap-y-6 py-8">
+        {/* page header heading */}
+        <h1 className="text-center text-3xl font-bold leading-tight tracking-tighter md:text-6xl lg:leading-[1.1]">
+          What is Lorem Ipsum?
+        </h1>
+        {/* page header description */}
+        <p className="max-w-[750px] text-center text-lg sm:text-xl">
+          Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+          industry&apos;s standard dummy text ever since the 1500s
+        </p>
+        {/* page actions */}
+        <div className="flex w-full items-center justify-center gap-x-4 py-4 md:pb-10">
+          <Link
+            href="/docs"
+            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+          >
+            See Docs
+          </Link>
+          <Link
+            href={siteConfig.links.github}
+            target="_blank"
+            className="inline-flex h-9 items-center justify-center gap-x-1 whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+          >
+            <Icons type="gitHub" className="h-4 w-4 " />
+            GitHub
+          </Link>
+        </div>
       </div>
-      <Modal isOpen={showModal} onClose={toggleModal} title="Basic Modal">
-        <div>Body</div>
-        <button onClick={() => setShowModal2(true)}>Footer</button>
-      </Modal>
-      <Modal title="Basic Modal" isOpen={showModal2} onClose={() => setShowModal2(false)} width="200px">
-        <div>Header</div>
-        <div>Body</div>
-        <button>Footer</button>
-      </Modal>
     </main>
   );
 }

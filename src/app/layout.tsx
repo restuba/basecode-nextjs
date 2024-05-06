@@ -38,15 +38,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className="min-h-screen bg-background font-sans antialiased">
+      <body className="grid min-h-screen bg-background font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div>
-            <div className="relative flex min-h-screen flex-col bg-background">
-              <Header />
-              <div className="flex-1">{children}</div>
-            </div>
+          <div className="relative flex h-full w-full flex-col">
+            <Header />
+            <div className="container grid max-w-screen-2xl flex-1">{children}</div>
           </div>
-          <div id="modal-container" />
+          <div id="modal-container" className="absolute" />
         </ThemeProvider>
       </body>
     </html>
