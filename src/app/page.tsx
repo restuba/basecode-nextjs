@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 
+import Collapse from '@components/reusable/Collapse';
 import Icons from '@components/reusable/Icons';
 import { siteConfig } from '@constants/site';
 
@@ -33,6 +36,16 @@ export default function Home() {
             <Icons type="gitHub" className="h-4 w-4 " />
             GitHub
           </Link>
+        </div>
+        <div className="flex flex-col">
+          <Collapse>
+            <Collapse.Panel header="Header Panle 1">
+              <div className="h-[200px] bg-red-300">Panel 1</div>
+            </Collapse.Panel>
+            <Collapse.Panel header="Header Panle 1">
+              <div className="h-[200px] bg-red-300">Panel 2</div>
+            </Collapse.Panel>
+          </Collapse>
         </div>
       </div>
     </main>

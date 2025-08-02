@@ -1,4 +1,3 @@
-/* eslint-disable react/display-name */
 import React from 'react';
 
 import CollapsePanel from './CollapsePanel';
@@ -19,6 +18,8 @@ const Collapse = React.forwardRef<HTMLDivElement, CollapseProps>((props, ref) =>
   // ======================== Render ========================
   return <div ref={ref}>{mergedChildren}</div>;
 });
+
+Collapse.displayName = 'Collapse';
 
 export default Object.assign(Collapse, {
   Panel: CollapsePanel
