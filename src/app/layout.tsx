@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { ThemeProvider } from 'next-themes';
 
 import Header from '@components/reusable/Header';
