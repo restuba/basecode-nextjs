@@ -1,0 +1,65 @@
+   .shine-animation {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine-animation::before {
+    content: '';
+    opacity: 0;
+    border-radius: 9999px;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent 20%,
+      rgba(59, 130, 246, 0.3) 50%,
+      transparent 80%
+    );
+    transform: skewX(-20deg);
+    animation: shine-default 9s ease-in-out infinite;
+  }
+
+  .shine-animation:hover::before {
+    animation: shine-hover 3s ease-in-out infinite;
+  }
+
+  @keyframes shine-default {
+    0% {
+      left: -100%;
+    }
+    1% {
+      left: -100%;
+      opacity: 1;
+    }
+    15% {
+      left: 100%;
+      opacity: 1;
+    }
+    16% {
+      opacity: 0;
+    }
+    100% {
+      left: -100%;
+    }
+  }
+
+  @keyframes shine-hover {
+    0% {
+      left: -100%;
+    }
+    1% {
+      left: -100%;
+      opacity: 1;
+    }
+    45% {
+      left: 100%;
+      opacity: 1;
+    }
+    46% {
+      opacity: 0;
+    }
+    100% {
+      left: -100%;
+    }
+  }

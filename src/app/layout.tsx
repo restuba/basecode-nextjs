@@ -1,9 +1,16 @@
 import type { Metadata } from 'next';
+import { Outfit } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 
 import Header from '@components/reusable/Header';
 import { siteConfig } from '@constants/site';
+
 import '@styles/globals.css';
+import { SidebarProvider } from '../contexts/SidebarContext';
+
+const outfit = Outfit({
+  subsets: ['latin']
+});
 
 export const metadata: Metadata = {
   title: {
@@ -37,13 +44,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className="grid min-h-screen bg-background font-sans antialiased">
+      <body className={`${outfit.className} grid min-h-screen dark:bg-gray-900 font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="relative flex h-full w-full flex-col">
-            <Header />
-            <div className="container grid max-w-screen-2xl flex-1">{children}</div>
-          </div>
-          <div id="modal-container" className="absolute" />
+          <SidebarProvider>
+            <div className="relative flex h-full w-full flex-col">
+              <Header />
+              <div className="container grid max-w-screen-2xl flex-1">{children}</div>
+            </div>
+            <div id="modal-container" className="absolute" />
+          </SidebarProvider>
         </ThemeProvider>
       </body>
     </html>
