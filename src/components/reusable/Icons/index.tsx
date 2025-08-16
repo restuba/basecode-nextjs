@@ -36,6 +36,7 @@ import InfoIcon from './info.svg';
 import ListIcon from './list.svg';
 import LockIcon from './lock.svg';
 import MailIcon from './mail-line.svg';
+import MenuIcon from './menu.svg';
 import MoreDotIcon from './more-dot.svg';
 import PageIcon from './page.svg';
 import PaperPlaneIcon from './paper-plane.svg';
@@ -226,5 +227,6 @@ export {
   MailIcon,
   HorizontaLDots,
   ChevronUpIcon,
-  ChatIcon
+  ChatIcon,
+  MenuIcon
 };

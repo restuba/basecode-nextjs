@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 
-import Header from '@components/reusable/Header';
 import { siteConfig } from '@constants/site';
 
 import '@styles/globals.css';
@@ -47,10 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${outfit.className} grid min-h-screen dark:bg-gray-900 font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SidebarProvider>
-            <div className="relative flex h-full w-full flex-col">
-              <Header />
-              <div className="container grid max-w-screen-2xl flex-1">{children}</div>
-            </div>
+            {children}
             <div id="modal-container" className="absolute" />
           </SidebarProvider>
         </ThemeProvider>
