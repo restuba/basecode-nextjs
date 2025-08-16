@@ -1,31 +1,65 @@
+import AlertIcon from './alert.svg';
+import AngleDownIcon from './angle-down.svg';
+import AngleUpIcon from './angle-up.svg';
+import ArrowDownIcon from './arrow-down.svg';
+import ArrowRightIcon from './arrow-right.svg';
+import ArrowUpIcon from './arrow-up.svg';
+import AudioIcon from './audio.svg';
+import BellIcon from './bell.svg';
+import BoltIcon from './bolt.svg';
+import BoxCubeIcon from './box-cube.svg';
+import BoxIconLine from './box-line.svg';
+import BoxIcon from './box.svg';
+import CalenderIcon from './calender-line.svg';
+import ChatIcon from './chat.svg';
+import CheckCircleIcon from './check-circle.svg';
+import CheckLineIcon from './check-line.svg';
+import ChevronDownIcon from './chevron-down.svg';
+import ChevronLeftIcon from './chevron-left.svg';
+import ChevronUpIcon from './chevron-up.svg';
+import CloseLineIcon from './close-line.svg';
+import CloseIcon from './close.svg';
+import CopyIcon from './copy.svg';
+import DocsIcon from './docs.svg';
+import DollarLineIcon from './dollar-line.svg';
+import DownloadIcon from './download.svg';
+import EnvelopeIcon from './envelope.svg';
+import EyeCloseIcon from './eye-close.svg';
+import EyeIcon from './eye.svg';
+import FileIcon from './file.svg';
+import FolderIcon from './folder.svg';
+import GridIcon from './grid.svg';
+import GroupIcon from './group.svg';
+import HorizontaLDots from './horizontal-dots.svg';
+import ErrorIcon from './info-hexa.svg';
+import InfoIcon from './info.svg';
+import ListIcon from './list.svg';
+import LockIcon from './lock.svg';
+import MailIcon from './mail-line.svg';
+import MoreDotIcon from './more-dot.svg';
+import PageIcon from './page.svg';
+import PaperPlaneIcon from './paper-plane.svg';
+import PencilIcon from './pencil.svg';
+import PieChartIcon from './pie-chart.svg';
+import PlugInIcon from './plug-in.svg';
+import PlusIcon from './plus.svg';
+import ShootingStarIcon from './shooting-star.svg';
+import TableIcon from './table.svg';
+import TaskIcon from './task-icon.svg';
+import TimeIcon from './time.svg';
+import TrashBinIcon from './trash.svg';
+import UserCircleIcon from './user-circle.svg';
+import UserIcon from './user-line.svg';
+import VideoIcon from './videos.svg';
+
 type IconProps = React.HTMLAttributes<SVGElement>;
 
 const options = {
   logo: (props: IconProps) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" {...props}>
       <rect width="256" height="256" fill="none" />
-      <line
-        x1="208"
-        y1="128"
-        x2="128"
-        y2="208"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="192"
-        y1="40"
-        x2="40"
-        y2="192"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
+      <line x1="208" y1="128" x2="128" y2="208" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" />
+      <line x1="192" y1="40" x2="40" y2="192" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" />
     </svg>
   ),
   twitter: (props: IconProps) => (
@@ -45,10 +79,7 @@ const options = {
     <svg viewBox="0 0 25 25" fill="none" {...props}>
       <path d="M12 25C7.58173 25 4 21.4183 4 17C4 12.5817 7.58173 9 12 9V25Z" fill="currentcolor" />
       <path d="M12 0H4V8H12V0Z" fill="currentcolor" />
-      <path
-        d="M17 8C19.2091 8 21 6.20914 21 4C21 1.79086 19.2091 0 17 0C14.7909 0 13 1.79086 13 4C13 6.20914 14.7909 8 17 8Z"
-        fill="currentcolor"
-      />
+      <path d="M17 8C19.2091 8 21 6.20914 21 4C21 1.79086 19.2091 0 17 0C14.7909 0 13 1.79086 13 4C13 6.20914 14.7909 8 17 8Z" fill="currentcolor" />
     </svg>
   ),
   aria: (props: IconProps) => (
@@ -74,10 +105,7 @@ const options = {
   ),
   pnpm: (props: IconProps) => (
     <svg viewBox="0 0 24 24" {...props}>
-      <path
-        d="M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z"
-        fill="currentColor"
-      />
+      <path d="M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z" fill="currentColor" />
     </svg>
   ),
   react: (props: IconProps) => (
@@ -121,18 +149,7 @@ const options = {
     </svg>
   ),
   spinner: (props: IconProps) => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
     </svg>
   ),
@@ -155,3 +172,59 @@ const Icons = ({ type, ...otherProps }: IconsType) => {
 };
 
 export default Icons;
+
+export {
+  DownloadIcon,
+  BellIcon,
+  MoreDotIcon,
+  FileIcon,
+  GridIcon,
+  AudioIcon,
+  VideoIcon,
+  BoltIcon,
+  PlusIcon,
+  BoxIcon,
+  CloseIcon,
+  CheckCircleIcon,
+  AlertIcon,
+  InfoIcon,
+  ErrorIcon,
+  ArrowUpIcon,
+  FolderIcon,
+  ArrowDownIcon,
+  ArrowRightIcon,
+  GroupIcon,
+  BoxIconLine,
+  ShootingStarIcon,
+  DollarLineIcon,
+  TrashBinIcon,
+  AngleUpIcon,
+  AngleDownIcon,
+  PencilIcon,
+  CheckLineIcon,
+  CloseLineIcon,
+  ChevronDownIcon,
+  PaperPlaneIcon,
+  EnvelopeIcon,
+  LockIcon,
+  UserIcon,
+  CalenderIcon,
+  EyeIcon,
+  EyeCloseIcon,
+  TimeIcon,
+  CopyIcon,
+  ChevronLeftIcon,
+  UserCircleIcon,
+  ListIcon,
+  TableIcon,
+  PageIcon,
+  TaskIcon,
+  PieChartIcon,
+  BoxCubeIcon,
+  PlugInIcon,
+  DocsIcon,
+  MailIcon,
+  HorizontaLDots,
+  ChevronUpIcon,
+  ChatIcon
+};
