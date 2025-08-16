@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useSidebar } from '@contexts/SidebarContext';
 import cn from '@helpers/cn';
 
-import { BoxCubeIcon, CalenderIcon, ChevronDownIcon, GridIcon, HorizontaLDots, ListIcon, PageIcon, PieChartIcon, PlugInIcon, TableIcon, UserCircleIcon } from '../Icons';
+import { BoxCubeIcon, CalenderIcon, ChevronDownIcon, CloseIcon, GridIcon, HorizontaLDots, ListIcon, PageIcon, PieChartIcon, PlugInIcon, TableIcon, UserCircleIcon } from '../Icons';
 
 type NavItem = {
   name: string;
@@ -69,7 +69,7 @@ const secondaryItems: NavItem[] = [
 const Sidebar = () => {
   const pathname = usePathname();
 
-  const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar();
+  const { isExpanded, isMobileOpen, isHovered, setIsHovered, toggleMobileSidebar } = useSidebar();
   const [openSubmenu, setOpenSubmenu] = useState<{ type: 'primary' | 'secondary'; index: number } | null>(null);
 
   const isActive = useCallback((path: string) => path === pathname, [pathname]);
@@ -138,40 +138,51 @@ const Sidebar = () => {
   };
 
   return (
-    <aside
-      className={cn(
-        'fixed mt-16 flex flex-col lg:mt-0 top-0 left-0 px-5 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r  border-gray-200',
-        isExpanded || isMobileOpen || isHovered ? 'w-[290px]' : 'w-[90px]',
-        isMobileOpen ? 'translate-x-0' : '-translate-x-full',
-        'lg:translate-x-0'
+    <>
+      {/* backdrop */}
+      {isMobileOpen && (
+        <div className={cn('fixed inset-0 z-50 bg-gray-900/60')} onClick={toggleMobileSidebar}>
+          <button className="fixed flex right-3 top-3 flex-row justify-center items-center size-10 border border-gray-200 rounded-lg dark:border-gray-400 lg:size-11">
+            <CloseIcon className="fill-gray-900 dark:fill-white" />
+          </button>
+        </div>
       )}
-      onMouseEnter={() => !isExpanded && setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* logo */}
-      <div className={cn('py-8 flex dark:text-white', !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start')}>
-        <Link href="/" className="bg-brand-500 w-full p-2 rounded-sm">
-          {isExpanded || isHovered || isMobileOpen ? <div>Logo</div> : <div className="text-center">L</div>}
-        </Link>
-      </div>
-      {/* menu */}
-      <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
-        <nav className="mb-6 flex flex-col gap-y-6">
-          <div>
-            <h2 className={cn('mb-4 text-xs uppercase flex leading-[20px] text-gray-400', !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start')}>
-              {isExpanded || isHovered || isMobileOpen ? 'Menu' : <HorizontaLDots />}
-            </h2>
-            {onRenderMenuItems(primaryItems, 'primary')}
-          </div>
-          <div>
-            <h2 className={cn('mb-4 text-xs uppercase flex leading-[20px] text-gray-400', !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start')}>
-              {isExpanded || isHovered || isMobileOpen ? 'Others' : <HorizontaLDots />}
-            </h2>
-            {onRenderMenuItems(secondaryItems, 'secondary')}
-          </div>
-        </nav>
-      </div>
-    </aside>
+      {/* sidebar */}
+      <aside
+        className={cn(
+          'fixed flex flex-col lg:mt-0 top-0 left-0 px-5 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r  border-gray-200',
+          isExpanded || isMobileOpen || isHovered ? 'w-[290px]' : 'w-[90px]',
+          isMobileOpen ? 'translate-x-0' : '-translate-x-full',
+          'lg:translate-x-0'
+        )}
+        onMouseEnter={() => !isExpanded && setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {/* logo */}
+        <div className={cn('py-8 flex dark:text-white', !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start')}>
+          <Link href="/" className="bg-brand-500 w-full p-2 rounded-sm">
+            {isExpanded || isHovered || isMobileOpen ? <div>Logo</div> : <div className="text-center">L</div>}
+          </Link>
+        </div>
+        {/* menu */}
+        <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
+          <nav className="mb-6 flex flex-col gap-y-6">
+            <div>
+              <h2 className={cn('mb-4 text-xs uppercase flex leading-[20px] text-gray-400', !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start')}>
+                {isExpanded || isHovered || isMobileOpen ? 'Menu' : <HorizontaLDots />}
+              </h2>
+              {onRenderMenuItems(primaryItems, 'primary')}
+            </div>
+            <div>
+              <h2 className={cn('mb-4 text-xs uppercase flex leading-[20px] text-gray-400', !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start')}>
+                {isExpanded || isHovered || isMobileOpen ? 'Others' : <HorizontaLDots />}
+              </h2>
+              {onRenderMenuItems(secondaryItems, 'secondary')}
+            </div>
+          </nav>
+        </div>
+      </aside>
+    </>
   );
 };
 
