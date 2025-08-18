@@ -76,7 +76,7 @@ const Sidebar = () => {
 
   const onRenderMenuItems = (items: NavItem[], type: 'primary' | 'secondary') => {
     return (
-      <ul className={cn('flex flex-col gap-y-4')}>
+      <ul className={cn('flex flex-col gap-y-3')}>
         {items.map((item, index) => {
           return (
             <li key={item.name}>
