@@ -56,8 +56,13 @@ const secondaryItems: NavItem[] = [
   },
   {
     icon: <BoxCubeIcon />,
-    name: 'UI Elements',
-    path: '/ui-elements'
+    name: 'Components',
+    children: [
+      {
+        name: 'Breadcrumb',
+        path: '/components/breadcrumb'
+      }
+    ]
   },
   {
     icon: <PlugInIcon />,
