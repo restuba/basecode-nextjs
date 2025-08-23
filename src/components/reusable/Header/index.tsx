@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { useSidebar } from '@contexts/SidebarContext';
 
@@ -24,20 +24,20 @@ const Header = () => {
     setIsOpenMenu(!isOpenMenu);
   };
 
-  useEffect(() => {
-    const onKeydown = (event: KeyboardEvent) => {
-      if (event.metaKey || (event.ctrlKey && event.key === 'k')) {
-        event.preventDefault();
-        inputRef.current?.focus();
-      }
-    };
+  // useEffect(() => {
+  //   const onKeydown = (event: KeyboardEvent) => {
+  //     if (event.metaKey || (event.ctrlKey && event.key === 'k')) {
+  //       event.preventDefault();
+  //       inputRef.current?.focus();
+  //     }
+  //   };
 
-    document.addEventListener('keydown', onKeydown);
+  //   document.addEventListener('keydown', onKeydown);
 
-    return () => {
-      document.removeEventListener('keydown', onKeydown);
-    };
-  }, []);
+  //   return () => {
+  //     document.removeEventListener('keydown', onKeydown);
+  //   };
+  // }, []);
 
   return (
     <header className="sticky top-0 grid w-full bg-white border-gray-200 z-40 dark:bg-gray-900 dark:border-gray-800 lg:border-b">
