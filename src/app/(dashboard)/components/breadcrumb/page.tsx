@@ -10,12 +10,12 @@ const CardComponent = ({ children, title, description }: { children: React.React
       {/* card header */}
       <div className="px-6 py-8">{children}</div>
       {/* card body */}
-      <fieldset className="flex flex-col border border-gray-100 dark:border-gray-800 px-6 py-5">
+      <fieldset className="flex flex-col border text-gray-800 dark:text-gray-100 border-gray-100 dark:border-gray-800 px-6 py-5">
         <legend className="text-xs font-semibold md:text-sm">{title}</legend>
         <span className="text-sm">{description}</span>
       </fieldset>
       {/* card footer */}
-      <div className="flex justify-center items-center gap-x-3 py-2 border-t border-gray-100 dark:border-gray-800">
+      <div className="flex justify-center items-center gap-x-3 py-2 border-t border-gray-100 dark:border-gray-800 text-gray-800 dark:text-gray-100">
         <span>Footer</span>
       </div>
     </div>
@@ -68,7 +68,7 @@ const BreadcrumbPage = () => {
   return (
     <div className="flex flex-col gap-y-6">
       <div className="flex flex-row justify-between items-center">
-        <h1 className="text-xl font-semibold">Breadcrumb</h1>
+        <h1 className="text-xl font-semibold text-gray-800 dark:text-white/90">Breadcrumb</h1>
         <Breadcrumb items={basicItems} />
       </div>
       <div className="flex flex-col gap-y-6">
@@ -93,9 +93,9 @@ const BreadcrumbPage = () => {
             <CardComponent
               title="Custom Item Render"
               description={
-                <>
+                <span className="text-gray-800 dark:text-white/90">
                   Use <code>itemRender</code> to fully control how each item is rendered, similar to Ant Design&apos;s API.
-                </>
+                </span>
               }
             >
               <Breadcrumb items={iconItems} itemRender={customRender} />
@@ -103,9 +103,9 @@ const BreadcrumbPage = () => {
             <CardComponent
               title="Absolute and Relative Paths"
               description={
-                <>
+                <span className="text-gray-800 dark:text-white/90">
                   Relative segments append to the current path; absolute paths starting with <code>/</code> reset the accumulated path. A root <code>/</code> represents the homepage.
-                </>
+                </span>
               }
             >
               <Breadcrumb items={absoluteRelativeItems} separator="/" />
@@ -113,9 +113,9 @@ const BreadcrumbPage = () => {
             <CardComponent
               title="Root Reset"
               description={
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <span className="text-gray-800 dark:text-white/90">
                   Using <code>path=&quot;/&quot;</code> resets the breadcrumb to the site root.
-                </p>
+                </span>
               }
             >
               <Breadcrumb items={rootOnlyItems} />
@@ -132,7 +132,7 @@ const BreadcrumbPage = () => {
           {/* box body */}
           <div className="p-4 border-t border-gray-100 dark:border-gray-800 sm:p-6 grid grid-cols-1">
             <table className="min-w-full text-sm">
-              <thead className="bg-gray-50 dark:bg-gray-800">
+              <thead className="bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-100">
                 <tr>
                   <th className="text-left p-3 font-semibold">Prop</th>
                   <th className="text-left p-3 font-semibold">Description</th>
@@ -140,7 +140,7 @@ const BreadcrumbPage = () => {
                   <th className="text-left p-3 font-semibold">Default</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="text-gray-500 dark:text-gray-300">
                 <tr className="border-t border-gray-100 dark:border-gray-800">
                   <td className="p-3 font-medium">items</td>
                   <td className="p-3">

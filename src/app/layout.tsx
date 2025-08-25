@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
-import { ThemeProvider } from 'next-themes';
 
 import { siteConfig } from '@constants/site';
-
+import { ThemeProvider } from '@contexts/ThemeContext';
 import '@styles/globals.css';
+
 import { SidebarProvider } from '../contexts/SidebarContext';
 
 const outfit = Outfit({
@@ -43,8 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={`${outfit.className} grid min-h-screen dark:bg-gray-900 font-sans antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <body className={`${outfit.className} grid min-h-screen bg-white duration-300 transition-colors dark:bg-gray-900 font-sans antialiased`}>
+        <ThemeProvider>
           <SidebarProvider>
             {children}
             <div id="modal-container" className="absolute" />
