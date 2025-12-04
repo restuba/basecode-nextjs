@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -141,6 +141,32 @@ const Sidebar = () => {
       </ul>
     );
   };
+
+  const onSetInitialMenuActive = useCallback(() => {
+    let submenuMatched = false;
+    const types = ['primary', 'secondary'];
+    types.forEach(type => {
+      const items = type === 'primary' ? primaryItems : secondaryItems;
+      items.forEach((item, index) => {
+        if (submenuMatched) return;
+        if (item.path && isActive(item.path)) {
+          setOpenSubmenu(null);
+        }
+        if (item.children) {
+          item.children.forEach(subItem => {
+            if (isActive(subItem.path)) {
+              setOpenSubmenu({ type: type as 'primary' | 'secondary', index });
+              submenuMatched = true;
+            }
+          });
+        }
+      });
+    });
+  }, [isActive]);
+
+  useEffect(() => {
+    onSetInitialMenuActive();
+  }, [onSetInitialMenuActive]);
 
   return (
     <>

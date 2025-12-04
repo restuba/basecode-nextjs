@@ -18,7 +18,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     <div className="min-h-screen xl:flex">
       <Sidebar />
       {/* main content */}
-      <div className={cn('flex-1 transition-all flex flex-col duration-300 ease-in-out', mainContentMargin)}>
+      <div className={cn('flex-1 transition-all duration-300 ease-in-out flex flex-col', mainContentMargin)}>
         <Header />
         <div className="w-full flex-1 grid p-4 md:p-6">{children}</div>
       </div>
