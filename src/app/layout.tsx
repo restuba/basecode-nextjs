@@ -3,9 +3,11 @@ import { Outfit } from 'next/font/google';
 import { cookies as cookiesServer } from 'next/headers';
 
 import { siteConfig } from '@constants/site';
+import { AppProvider } from '@contexts/AppContext';
 import { ThemeProvider, ThemeContextType } from '@contexts/ThemeContext';
 
 import { SidebarProvider } from '../contexts/SidebarContext';
+
 import '@styles/globals.css';
 
 const outfit = Outfit({
@@ -50,8 +52,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className={`${outfit.className} grid min-h-screen bg-white duration-300 transition-colors dark:bg-gray-900 font-sans antialiased`}>
         <ThemeProvider initialTheme={initialTheme}>
           <SidebarProvider>
-            {children}
-            <div id="modal-container" className="absolute" />
+            <AppProvider>
+              {children}
+              <div id="modal-container" className="absolute" />
+            </AppProvider>
           </SidebarProvider>
         </ThemeProvider>
       </body>
