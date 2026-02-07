@@ -203,11 +203,15 @@ export const navigationMenu: NavigationMenuType = {
           items: []
         },
         {
+          title: 'Message',
+          href: '/components/app/message',
+          items: []
+        },
+        {
           title: 'Progress',
           href: '/components/progress',
           items: []
         },
-
         {
           title: 'Resizable',
           href: '/components/resizable',
