@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 
+import type { MessagePosition } from '@components/App/Message';
 import { Badge } from '@components/reusable/Badge';
 import { Carousel } from '@components/reusable/Carousel';
 import Collapse from '@components/reusable/Collapse';
 import { FadeSection } from '@components/reusable/Fade';
 import Icons from '@components/reusable/Icons';
 import { siteConfig } from '@constants/site';
+import { useApp } from '@contexts/AppContext';
 
 const projects = [
   {
@@ -49,11 +51,93 @@ const projects = [
 ];
 
 export default function Home() {
+  const { message } = useApp();
+
+  const showMessages = () => {
+    message.success('Operation completed successfully!');
+    setTimeout(() => message.info('Here is some information'), 500);
+    setTimeout(() => message.warning('Please be careful!'), 1000);
+    setTimeout(() => message.error('Something went wrong'), 1500);
+    setTimeout(() => message.loading('Loading data...'), 2000);
+  };
+
+  const positions: MessagePosition[] = ['top', 'top-right', 'top-left', 'bottom', 'bottom-right', 'bottom-left'];
+
   return (
     <>
       <FadeSection className="container relative flex items-center justify-center">
         {/* page header */}
         <div className="mx-auto flex max-w-[920px] flex-col items-center gap-y-6 py-8">
+          {/* Message Demo */}
+          <div className="w-full p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg">
+            <h3 className="text-lg font-semibold mb-4 text-zinc-800 dark:text-zinc-200">Message Demo</h3>
+
+            {/* Message Type Buttons */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              <button onClick={() => message.success('Success!')} className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
+                Success
+              </button>
+              <button onClick={() => message.error('Error!')} className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+                Error
+              </button>
+              <button onClick={() => message.info('Info!')} className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                Info
+              </button>
+              <button onClick={() => message.warning('Warning!')} className="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">
+                Warning
+              </button>
+              <button onClick={() => message.loading('Loading...', 5000)} className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">
+                Loading
+              </button>
+              <button onClick={showMessages} className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600">
+                Show All
+              </button>
+            </div>
+
+            {/* Position Selector */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium mb-2 text-zinc-700 dark:text-zinc-300">Position:</label>
+              <div className="flex flex-wrap gap-2">
+                {positions.map(pos => (
+                  <button
+                    key={pos}
+                    onClick={() => {
+                      message.config({ position: pos });
+                      message.info(`Position: ${pos}`);
+                    }}
+                    className="px-3 py-1.5 text-sm bg-zinc-200 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200 rounded hover:bg-zinc-300 dark:hover:bg-zinc-600"
+                  >
+                    {pos}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Persist Toggle */}
+            <div className="flex gap-4">
+              <button
+                onClick={() => {
+                  message.config({ persist: true });
+                  message.info("Persist mode ON - messages won't auto-close");
+                }}
+                className="px-4 py-2 bg-indigo-500 text-white rounded hover:bg-indigo-600"
+              >
+                Enable Persist
+              </button>
+              <button
+                onClick={() => {
+                  message.config({ persist: false });
+                  message.info('Persist mode OFF');
+                }}
+                className="px-4 py-2 bg-zinc-500 text-white rounded hover:bg-zinc-600"
+              >
+                Disable Persist
+              </button>
+              <button onClick={() => message.destroy()} className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">
+                Clear All
+              </button>
+            </div>
+          </div>
           {/* page header heading */}
           <h1 className="text-center text-3xl font-bold leading-tight tracking-tighter md:text-6xl lg:leading-[1.1]">What is Lorem Ipsum?</h1>
           {/* page header description */}
