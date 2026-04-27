@@ -1,0 +1,4 @@
+/* Loading overlay preserves reference look */
+.loading-overlay {
+  backdrop-filter: blur(2px);
+}
