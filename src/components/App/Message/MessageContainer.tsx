@@ -4,12 +4,13 @@ import React from 'react';
 
 import { createPortal } from 'react-dom';
 
-import { MessageInstance, MessagePosition } from './interface';
+import cn from '@helpers/cn';
+
+import type { MessageInstance, MessagePosition } from './interface';
 import { MessageItem } from './MessageItem';
 
 interface MessageContainerProps {
   messages: MessageInstance[];
-  position: MessagePosition;
   onClose: (id: string) => void;
 }
 
@@ -22,7 +23,7 @@ const positionClasses: Record<MessagePosition, string> = {
   'bottom-left': 'bottom-6 left-6 items-start'
 };
 
-export const MessageContainer: React.FC<MessageContainerProps> = ({ messages, position, onClose }) => {
+export const MessageContainer: React.FC<MessageContainerProps> = ({ messages, onClose }) => {
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -31,26 +32,39 @@ export const MessageContainer: React.FC<MessageContainerProps> = ({ messages, po
 
   if (!mounted || messages.length === 0) return null;
 
-  const isBottom = position.startsWith('bottom');
+  // Group by position so each bucket stacks independently.
+  const buckets = new Map<MessagePosition, MessageInstance[]>();
+  for (const msg of messages) {
+    const list = buckets.get(msg.position) ?? [];
+    list.push(msg);
+    buckets.set(msg.position, list);
+  }
 
   return createPortal(
-    <div className={`fixed z-[9999] flex flex-col gap-2 pointer-events-none ${positionClasses[position]}`}>
-      {(isBottom ? [...messages].reverse() : messages).map(msg => (
-        <div key={msg.id} className="pointer-events-auto">
-          <MessageItem
-            id={msg.id}
-            type={msg.type}
-            content={msg.content}
-            duration={msg.duration}
-            persist={msg.persist}
-            onClose={() => {
-              onClose(msg.id);
-              msg.onClose?.();
-            }}
-          />
-        </div>
-      ))}
-    </div>,
+    <>
+      {Array.from(buckets.entries()).map(([position, items]) => {
+        const isBottom = position.startsWith('bottom');
+        return (
+          <div key={position} className={cn('fixed z-9999 flex flex-col gap-2 pointer-events-none', positionClasses[position])}>
+            {(isBottom ? [...items].reverse() : items).map(msg => (
+              <div key={msg.id} className="pointer-events-auto">
+                <MessageItem
+                  id={msg.id}
+                  type={msg.type}
+                  content={msg.content}
+                  duration={msg.duration}
+                  persist={msg.persist}
+                  onClose={() => {
+                    onClose(msg.id);
+                    msg.onClose?.();
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </>,
     document.body
   );
 };

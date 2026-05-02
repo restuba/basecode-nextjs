@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 
+import cn from '@helpers/cn';
+
 import { MessageType } from './interface';
 
 interface MessageItemProps {
@@ -41,12 +43,29 @@ const icons: Record<MessageType, React.ReactNode> = {
   )
 };
 
-const typeColors: Record<MessageType, string> = {
-  success: 'text-green-500',
-  error: 'text-red-500',
-  info: 'text-blue-500',
-  warning: 'text-yellow-500',
-  loading: 'text-blue-500'
+// Reference-style semantic borders + tinted background (preserved)
+const typeTheme: Record<MessageType, { icon: string; border: string; bg: string }> = {
+  success: {
+    icon: 'text-success-600 dark:text-success-400',
+    border: 'border-success-200 dark:border-success-700',
+    bg: 'bg-success-50 dark:bg-success-500/10'
+  },
+  error: {
+    icon: 'text-error-500 dark:text-error-400',
+    border: 'border-error-200 dark:border-error-700',
+    bg: 'bg-error-50 dark:bg-error-500/10'
+  },
+  info: {
+    icon: 'text-primary',
+    border: 'border-blue-light-200 dark:border-blue-light-700',
+    bg: 'bg-blue-light-50 dark:bg-blue-light-500/10'
+  },
+  warning: {
+    icon: 'text-warning-600 dark:text-warning-400',
+    border: 'border-warning-200 dark:border-warning-700',
+    bg: 'bg-warning-50 dark:bg-warning-500/10'
+  },
+  loading: { icon: 'text-primary', border: 'border-gray-200 dark:border-gray-700', bg: 'bg-white dark:bg-gray-800' }
 };
 
 export const MessageItem: React.FC<MessageItemProps> = ({ type, content, duration, persist, onClose }) => {
@@ -62,6 +81,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ type, content, duratio
       }, duration);
       return () => clearTimeout(timer);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [duration, persist]);
 
   const handleClose = () => {
@@ -71,19 +91,22 @@ export const MessageItem: React.FC<MessageItemProps> = ({ type, content, duratio
     }, 200);
   };
 
+  const theme = typeTheme[type];
+
   return (
     <div
-      className={`
-        flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-zinc-800 
-        rounded-lg shadow-lg border border-zinc-200 dark:border-zinc-700
-        transition-all duration-200 ease-out
-        ${isVisible && !isLeaving ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'}
-      `}
+      className={cn(
+        'message-item flex items-center gap-2 px-4 py-2.5 rounded-lg border',
+        theme.border,
+        theme.bg,
+        'transition-all duration-200 ease-out',
+        isVisible && !isLeaving ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+      )}
     >
-      <span className={`flex-shrink-0 ${typeColors[type]}`}>{icons[type]}</span>
-      <span className="text-sm text-zinc-700 dark:text-zinc-200">{content}</span>
+      <span className={cn('flex-shrink-0', theme.icon)}>{icons[type]}</span>
+      <span className="text-sm text-gray-800 dark:text-gray-100">{content}</span>
       {persist && (
-        <button onClick={handleClose} className="ml-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors">
+        <button onClick={handleClose} className="ml-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors" aria-label="Close">
           <svg viewBox="64 64 896 896" width="12" height="12" fill="currentColor">
             <path d="M563.8 512l262.5-312.9c4.4-5.2.7-13.1-6.1-13.1h-79.8c-4.7 0-9.2 2.1-12.3 5.7L512 442.2 295.9 191.7c-3-3.6-7.5-5.7-12.3-5.7H203.8c-6.8 0-10.5 7.9-6.1 13.1L460.2 512 197.7 824.9A7.95 7.95 0 00203.8 838h79.8c4.7 0 9.2-2.1 12.3-5.7L512 581.8l216.1 250.5c3 3.6 7.5 5.7 12.3 5.7h79.8c6.8 0 10.5-7.9 6.1-13.1L563.8 512z" />
           </svg>
