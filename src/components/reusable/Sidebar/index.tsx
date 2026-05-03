@@ -67,10 +67,6 @@ const secondaryItems: NavItem[] = [
         path: '/components/input'
       },
       {
-        name: 'Message',
-        path: '/components/app/message'
-      },
-      {
         name: 'Table',
         path: '/components/table'
       }
