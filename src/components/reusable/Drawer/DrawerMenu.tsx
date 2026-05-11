@@ -15,7 +15,7 @@ interface DrawerMenuProps {
 /** Renders the full menu tree — Level 1 items dispatch to Page or Group */
 export function DrawerMenu({ items, pathname, drawerOpen }: DrawerMenuProps) {
   return (
-    <div className="flex-1 overflow-y-auto px-2 pt-3 pb-4">
+    <div className="drawer-scrollbar flex-1 overflow-y-auto px-2 pt-3 pb-4">
       {items.map(item => (
         <Level1Item key={item.kind === 'page' ? item.href : item.label} item={item} pathname={pathname} drawerOpen={drawerOpen} />
       ))}
