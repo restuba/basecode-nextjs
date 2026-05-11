@@ -8,7 +8,7 @@ import cn from '@helpers/cn';
 import { DrawerMenu } from './DrawerMenu';
 import type { DrawerProps } from './interface';
 
-export default function Drawer({ expanded, onToggle, onCollapse, isMobile, items, title = 'APP', footer }: DrawerProps) {
+export default function Drawer({ expanded, onToggle, onCollapse, isMobile, items }: DrawerProps) {
   const pathname = usePathname();
 
   // Mobile: always 240px, slide in/out via translate
@@ -38,7 +38,7 @@ export default function Drawer({ expanded, onToggle, onCollapse, isMobile, items
         <div className="flex h-[64px] shrink-0 items-center border-b border-white/8 px-4">
           {isWide ? (
             <div className="flex w-full items-center justify-between">
-              <span className="text-[15px] font-semibold tracking-[0.2em] text-white">{title}</span>
+              <span className="text-[15px] font-semibold tracking-[0.2em] text-white">DEV</span>
               <button
                 onClick={onCollapse}
                 className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-white/40 transition-colors hover:bg-white/10 hover:text-white/80"
@@ -66,7 +66,7 @@ export default function Drawer({ expanded, onToggle, onCollapse, isMobile, items
         {/* Footer */}
         <div className="shrink-0 border-t border-white/5 px-4 py-3">
           {isWide ? (
-            <p className="text-[10px] text-white/20">{footer ?? 'v1.0.0'}</p>
+            <p className="text-[10px] text-white/20">v1.0.0</p>
           ) : (
             <div className="flex justify-center">
               <span className="h-1 w-1 rounded-full bg-white/15" />

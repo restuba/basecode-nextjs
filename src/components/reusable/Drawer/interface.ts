@@ -23,6 +23,4 @@ export interface DrawerProps {
   onCollapse: () => void;
   isMobile: boolean;
   items: MenuItem[];
-  title?: ReactNode;
-  footer?: ReactNode;
 }

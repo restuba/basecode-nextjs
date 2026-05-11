@@ -44,13 +44,7 @@ const Header: React.FC<HeaderProps> = ({ sidebarExpanded, onMenuClick, isMobile 
             <MenuIcon />
           </button>
         )}
-        <span className="text-[15px] font-semibold tracking-[0.15em] text-[#2C4F7C] dark:text-gray-100">APP</span>
-        {!sidebarExpanded && !isMobile && (
-          <>
-            <div className="h-5 w-px bg-gray-200 dark:bg-gray-700" />
-            <span className="text-[13px] text-gray-500 dark:text-gray-400">v1.0.0</span>
-          </>
-        )}
+        {!sidebarExpanded && <span className="text-[15px] font-semibold tracking-[0.15em] text-[#2C4F7C] dark:text-gray-100">DEV</span>}
       </div>
 
       {/* Right */}

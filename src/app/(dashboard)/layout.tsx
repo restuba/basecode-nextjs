@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import Drawer from '@components/reusable/Drawer';
 import type { MenuItem } from '@components/reusable/Drawer';
 import Header from '@components/reusable/Header';
-import { BoxCubeIcon, CalenderIcon, GridIcon, ListIcon, PageIcon, PieChartIcon, PlugInIcon, TableIcon, UserCircleIcon } from '@components/reusable/Icons';
+import { BoxCubeIcon, CalenderIcon, GridIcon, PageIcon, PieChartIcon, PlugInIcon, TableIcon, UserCircleIcon } from '@components/reusable/Icons';
 import cn from '@helpers/cn';
 
 const MENU_ITEMS: MenuItem[] = [
@@ -35,7 +35,7 @@ const MENU_ITEMS: MenuItem[] = [
     kind: 'group',
     label: 'Components',
     children: [
-      { kind: 'page', label: 'Button', href: '/components/button', icon: <ListIcon /> },
+      { kind: 'page', label: 'Button', href: '/components/button' },
       { kind: 'page', label: 'Badge', href: '/components/badge' },
       { kind: 'page', label: 'Chip', href: '/components/chip' },
       { kind: 'page', label: 'Modal', href: '/components/modal' },
@@ -81,7 +81,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="min-h-screen">
-      <Drawer expanded={expanded} onToggle={toggle} onCollapse={collapse} isMobile={isMobile} items={MENU_ITEMS} title="APP" footer="v1.0.0" />
+      <Drawer expanded={expanded} onToggle={toggle} onCollapse={collapse} isMobile={isMobile} items={MENU_ITEMS} />
       <div className={cn('flex-1 transition-all duration-300 ease-in-out flex flex-col', mainMargin)}>
         <Header onMenuClick={toggle} sidebarExpanded={expanded} isMobile={isMobile} />
         <div className="w-full flex-1 grid p-4 md:p-6">{children}</div>
