@@ -120,7 +120,7 @@ function Modal({
           aria-describedby={ariaProps['aria-describedby']}
           className={cn(
             paperClasses,
-            'z-10 transition-all',
+            'z-10 transition-all border bg-white dark:bg-gray-900',
             scroll === 'body' ? 'relative mx-auto my-8' : 'mx-4',
             visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-95 opacity-0'
           )}
