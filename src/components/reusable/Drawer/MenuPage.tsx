@@ -26,12 +26,12 @@ export function MenuPage({ item, pathname, drawerOpen }: MenuPageProps) {
   if (!drawerOpen) {
     return (
       <div ref={ref} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} className="relative">
-        {active && <ActiveBar />}
         <Link
           href={item.href}
-          className={cn('mx-auto flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-lg transition-all', active ? 'bg-white/15' : hovered ? 'bg-white/10' : '')}
+          className={cn('mx-auto relative flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-lg transition-all', active ? 'bg-white/15' : hovered ? 'bg-white/10' : '')}
           aria-label={item.label}
         >
+          {active && <ActiveBar />}
           {item.icon ? (
             <span className={cn('transition-colors', active || hovered ? 'text-white' : 'text-white/70')}>{item.icon}</span>
           ) : (
